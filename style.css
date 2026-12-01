@@ -1,0 +1,174 @@
+/* ============ 1. COLORS & FONTS (change these to match your brand) ============ */
+:root {
+  --header-grad: linear-gradient(135deg, rgba(31,60,136,.95), rgba(47,91,234,.9) 50%, rgba(123,47,234,.9));
+  --cta-grad: linear-gradient(135deg, #2F5BEA, #7B2FEA, #FF007A);
+  --bg: #F3F5FB;
+  --card: #FFFFFF;
+  --text: #2B2B2B;
+  --muted: #5F6472;
+  --accent: #7B2FEA;
+  --pink: #FF007A;
+  --green: #16A34A;
+  --radius: 20px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+h1, h2, h3 { font-family: "Inter", sans-serif; line-height: 1.25; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.container { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+.section { padding: 48px 0; }
+.center { text-align: center; }
+
+/* ============ 2. HEADER ============ */
+.header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--header-grad);
+  backdrop-filter: blur(8px);
+  color: #fff;
+}
+.header .container { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand-logo {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: #fff; color: var(--accent);
+  display: grid; place-items: center; font-weight: 800;
+}
+.brand-name { font-weight: 700; font-size: 1rem; display: block; }
+.brand-tag { font-size: .72rem; opacity: .85; display: block; }
+.menu-btn { background: none; border: 0; color: #fff; font-size: 1.6rem; cursor: pointer; }
+.nav {
+  display: none; flex-direction: column;
+  background: rgba(31,60,136,.98); padding: 8px 16px 16px;
+}
+.nav.open { display: flex; }
+.nav a { color: #fff; text-decoration: none; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+
+/* ============ 3. BADGE / PILL ============ */
+.pill {
+  display: inline-block; margin: 16px auto 0;
+  padding: 6px 16px; border-radius: 999px;
+  background: #fff; font-size: .85rem; font-weight: 500;
+  border: 2px solid transparent;
+  background-image: linear-gradient(#fff,#fff), var(--cta-grad);
+  background-origin: border-box; background-clip: padding-box, border-box;
+}
+
+/* ============ 4. CARDS ============ */
+.card {
+  background: var(--card); border-radius: var(--radius);
+  padding: 28px 20px; box-shadow: 0 10px 30px rgba(47,91,234,.08);
+}
+.hero-photo {
+  width: 85%; margin: 0 auto 24px;
+  border-radius: 200px 200px 24px 24px;
+  padding: 6px; background: linear-gradient(135deg, #8FD3B6, #7B9BEA, #7B2FEA);
+}
+.hero-photo img { border-radius: 196px 196px 20px 20px; background: #eef; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+.hero h1 { font-size: 1.6rem; margin: 12px 0; }
+.lead { color: var(--muted); margin-bottom: 12px; }
+.highlight { color: var(--pink); font-weight: 700; }
+
+/* ============ 5. BUTTONS ============ */
+.btn {
+  display: inline-block; text-align: center; text-decoration: none;
+  background: var(--cta-grad); color: #fff; font-weight: 700;
+  padding: 14px 28px; border-radius: 999px; border: 0; cursor: pointer;
+  box-shadow: 0 8px 20px rgba(123,47,234,.35);
+  transition: transform .15s ease;
+  animation: pulse 2s infinite;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-block { display: block; width: 100%; }
+.btn-whatsapp { background: #25D366; box-shadow: 0 8px 20px rgba(37,211,102,.35); }
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(123,47,234,.45); }
+  50%     { box-shadow: 0 0 0 10px rgba(123,47,234,0); }
+}
+
+/* ============ 6. CHALLENGE PICKER (home) ============ */
+.picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0; }
+.picker a {
+  background: #fff; border-radius: 14px; padding: 14px 6px; text-align: center;
+  text-decoration: none; font-size: .8rem; font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0,0,0,.06);
+}
+.picker span { display: block; font-size: 1.4rem; color: var(--accent); }
+.problem { margin-top: 20px; }
+.problem h3 { color: var(--accent); margin-bottom: 8px; }
+.problem p { color: var(--muted); margin-bottom: 10px; }
+
+/* ============ 7. LISTS ============ */
+.check-list { list-style: none; margin: 16px 0; }
+.check-list li { padding: 8px 0 8px 32px; position: relative; }
+.check-list li::before {
+  content: "✓"; position: absolute; left: 0; top: 8px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--green); color: #fff; font-size: .8rem;
+  display: grid; place-items: center;
+}
+
+/* ============ 8. TICKER (scrolling testimonials bar) ============ */
+.ticker { overflow: hidden; background: var(--header-grad); color: #fff; padding: 12px 0; white-space: nowrap; }
+.ticker-track { display: inline-block; animation: scroll 30s linear infinite; }
+.ticker-track span { margin: 0 24px; font-weight: 500; }
+@keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ============ 9. OFFER PAGE ============ */
+.video-box { position: relative; padding-top: 56.25%; border-radius: 16px; overflow: hidden; background: #000; margin: 16px 0; }
+.video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.countdown { text-align: center; margin: 24px 0; }
+.countdown .label { font-weight: 700; color: var(--pink); margin-bottom: 8px; }
+.timer { display: flex; justify-content: center; gap: 10px; }
+.timer div { background: var(--text); color: #fff; border-radius: 12px; padding: 10px 14px; min-width: 70px; }
+.timer b { display: block; font-size: 1.6rem; }
+.timer small { font-size: .7rem; letter-spacing: 1px; }
+
+.price-card { text-align: center; border: 3px solid transparent;
+  background-image: linear-gradient(#fff,#fff), var(--cta-grad);
+  background-origin: border-box; background-clip: padding-box, border-box; }
+.old-price { text-decoration: line-through; color: var(--muted); font-size: 1.4rem; }
+.new-price { font-size: 2.4rem; font-weight: 800; color: var(--pink); }
+.save { background: #FFF1F7; color: var(--pink); display: inline-block; padding: 4px 14px; border-radius: 999px; font-weight: 600; }
+
+.bonus { display: flex; justify-content: space-between; gap: 12px; padding: 14px; border-radius: 14px; background: #F6F2FF; margin: 10px 0; }
+.bonus small { color: var(--accent); font-weight: 700; white-space: nowrap; }
+
+.guarantee { background: #F0FDF4; border: 2px dashed var(--green); }
+
+/* FAQ accordion */
+details { background: #fff; border-radius: 14px; margin: 10px 0; padding: 14px 18px; box-shadow: 0 4px 14px rgba(0,0,0,.05); }
+summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+summary::after { content: "▾"; color: var(--accent); transition: transform .2s; }
+details[open] summary::after { transform: rotate(180deg); }
+details p { margin-top: 10px; color: var(--muted); }
+
+/* Floating WhatsApp button */
+.wa-float {
+  position: fixed; right: 18px; bottom: 18px; z-index: 60;
+  width: 58px; height: 58px; border-radius: 50%;
+  background: #25D366; color: #fff; font-size: 1.8rem;
+  display: grid; place-items: center; text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+
+/* ============ 10. FOOTER ============ */
+.footer { background: #141A33; color: #cfd3e6; padding: 40px 0 24px; text-align: center; }
+.footer h4 { color: #fff; font-size: 1.1rem; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin: 18px 0; }
+.footer-links a { text-decoration: none; font-size: .9rem; }
+.footer small { opacity: .7; }
+
+/* ============ 11. LARGER SCREENS ============ */
+@media (min-width: 768px) {
+  .hero h1 { font-size: 2.1rem; }
+  .card { padding: 40px; }
+}
